@@ -3,6 +3,13 @@
 - Mã nhóm: Day24
 - Lớp: K5-L23
 
+| MSSV | Họ và tên | Bí danh |
+| --- | --- | --- |
+| 2A202603153 | Nguyễn Mạnh Đức | `Duc` |
+| 2A202603105 | Giang Nguyễn Xuân Bách | `Bach` |
+| 2A202603065 | Đặng Hoàng Gia | `Gia` |
+| 2A202603088 | Ngọ Đức Trinh | `Trinh` |
+
 Dùng bí danh hoặc mã vai. Điền lịch theo từng vòng. T là tác giả, K1 và K2 là hai người kiểm khác nhau.
 
 | Phần việc | T | K1 vòng 1 | K2 vòng 1 | K1 vòng 2 | K2 vòng 2 |

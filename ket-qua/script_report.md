@@ -58,3 +58,16 @@
 | L1 (Duc) | `r1_L1_K2.csv` | 47 (35 hộp) | — | Đang sửa trong CVAT. |
 | L2 (Bach) | `r1_L2_K2.csv` | — | — | |
 | L3 (Gia) | `r1_L3_K2.csv` | — | — | Có hộp trùng `s02f06` box `2451` và 3 lỗi E2 chưa sửa từ Vòng 1. |
+
+Cờ đếm bằng cùng `checks.py` (commit `ecf1e69`), chỉ xét hộp trong 50 m.
+
+### Nhật ký cổng QC · L4 (tác giả Trinh tự sửa trước khi chuyền)
+Phần này trước đây Trinh ghi trong `audit_log_r2.csv` với `nguoi_kiem = Trinh`, `luot = 2`. Đây là việc tác giả tự sửa ở cổng QC chứ không phải lượt kiểm, nên được chuyển sang đây. `audit_log_r2.csv` chỉ dành cho lỗi do K1/K2 vòng 2 tìm được.
+
+| Frame | Box | Lớp | Luật | Khoảng cách | Xử lý |
+| --- | --- | --- | --- | ---: | --- |
+| `s05f17` | `26614` | Truck | `R_DAY` | 20 m | Đáy cao hơn mặt đường 0,67 m: hạ z −0,24 → −0,91 |
+| `s05f17` | `26531` | Car | `R_DAY` | 20 m | Đáy chìm 0,60 m: nâng z −0,77 → −0,17 |
+| `s03f05` | `26604` | Cyclist | `R_DAY` | 10 m | Đáy cao hơn mặt đường 0,51 m: hạ z −0,54 → −1,05 |
+| `s05f17` | `26533` | Car | `R_DAY` | 29 m | Đáy cao hơn mặt đường 0,48 m: hạ z −0,71 → −1,19 |
+| `s03f05` | `26561` | Truck | `R_DAY` | 21 m | Đáy cao hơn mặt đường 0,36 m: hạ z −0,82 → −1,18 |

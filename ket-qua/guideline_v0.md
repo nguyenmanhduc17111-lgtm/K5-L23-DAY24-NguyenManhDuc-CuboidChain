@@ -2,7 +2,7 @@
 
 
 
-## 1. Năm class, không thêm, không đổi tên
+## 1. Năm class, không thêm, không đổi tên `[R-DAY24-01]`
 
 | Class | Gồm | Không gồm |
 |---|---|---|
@@ -14,14 +14,14 @@
 
 ## 2. Quy tắc cuboid
 
-1. **Hình dạng:** mỗi vật một cuboid riêng, bao trọn các điểm LiDAR của vật, gồm phần chìa ra (gương, thùng) và phần bị che suy luận được. Không bao dư quá mức. Kiểm đủ 6 mặt hộp sát điểm của vật.
-2. **Hướng.** Căn vạch đỏ ngắn (`+X` của cuboid) theo hướng xe di chuyển, hoặc về đầu xe nếu xe đứng yên. Đối chiếu ảnh camera để phân biệt đầu và đuôi xe. Với người đi bộ, căn theo hướng đi hoặc theo hướng mặt nếu đứng yên.
-3. **Đáy:** chạm mặt đường, không lơ lửng, không chìm.
-4. **Kiểm:** đối chiếu trên Top, Side, Front, rồi với ảnh camera.
-5. **Sai số cho phép** trên ba view: Car, Bus, Truck **±5%**; Pedestrian, Cyclist **±10%** so với kích thước đúng.
-6. **Vật thưa điểm:** thấy được khoảng 15–20% thể tích cuboid thì vẽ. Ít hơn thì chỉ vẽ khi có đủ cơ sở suy luận (ảnh camera rõ, hình dạng nhận ra được); không thì bỏ qua và ghi vào báo cáo.
-7. **Occluded:** bật khi vật bị vật khác che một phần. Cuboid vẫn bao trọn phần suy luận được.
-8. Vật thấy trên ảnh 2d nhưng không thấy/điểm cuboid thưa thớt do vật có màu tối, phản xạ kém lidar thì vẫn phải gán ước chừng
+1. `[R-DAY24-02]` **Hình dạng:** mỗi vật một cuboid riêng, bao trọn các điểm LiDAR của vật, gồm phần chìa ra (gương, thùng) và phần bị che suy luận được. Không bao dư quá mức. Kiểm đủ 6 mặt hộp sát điểm của vật.
+2. `[R-DAY24-03]` **Hướng.** Căn vạch đỏ ngắn (`+X` của cuboid) theo hướng xe di chuyển, hoặc về đầu xe nếu xe đứng yên. Đối chiếu ảnh camera để phân biệt đầu và đuôi xe. Với người đi bộ, căn theo hướng đi hoặc theo hướng mặt nếu đứng yên.
+3. `[R-DAY24-04]` **Đáy:** chạm mặt đường, không lơ lửng, không chìm.
+4. `[R-DAY24-05]` **Kiểm:** đối chiếu trên Top, Side, Front, rồi với ảnh camera.
+5. `[R-DAY24-06]` **Sai số cho phép** trên ba view: Car, Bus, Truck **±5%**; Pedestrian, Cyclist **±10%** so với kích thước đúng.
+6. `[R-DAY24-07]` **Vật thưa điểm:** thấy được khoảng 15–20% thể tích cuboid thì vẽ. Ít hơn thì chỉ vẽ khi có đủ cơ sở suy luận (ảnh camera rõ, hình dạng nhận ra được); không thì bỏ qua và ghi vào báo cáo.
+7. `[R-DAY24-08]` **Occluded:** bật khi vật bị vật khác che một phần. Cuboid vẫn bao trọn phần suy luận được.
+8. `[R-DAY24-09]` Vật thấy trên ảnh 2d nhưng không thấy/điểm cuboid thưa thớt do vật có màu tối, phản xạ kém lidar thì vẫn phải gán ước chừng
 ## 3. Bảng 4.3 — kích thước tham chiếu (mét)
 
 Dùng để kiểm kích thước có hợp lý không, nhất là khi vật thưa điểm. Point cloud và ảnh camera vẫn là bằng chứng chính.

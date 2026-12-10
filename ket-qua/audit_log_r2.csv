@@ -1,6 +1,1 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
-2,L4,s05f17,26614,Truck,Trinh,Trinh,2,E2,chinh,co,T,"Day hop cao hon mat duong 0.67 m (20 m); ha z -0.24 -> -0.91 bang fix_bottom.py (cong QC R_DAY)",co
-2,L4,s05f17,26531,Car,Trinh,Trinh,2,E2,chinh,co,T,"Day hop chim duoi mat duong 0.60 m (20 m); nang z -0.77 -> -0.17 bang fix_bottom.py (cong QC R_DAY)",co
-2,L4,s03f05,26604,Cyclist,Trinh,Trinh,2,E2,chinh,co,T,"Day hop cao hon mat duong 0.51 m (10 m); ha z -0.54 -> -1.05 bang fix_bottom.py (cong QC R_DAY)",co
-2,L4,s05f17,26533,Car,Trinh,Trinh,2,E2,chinh,co,T,"Day hop cao hon mat duong 0.48 m (29 m); ha z -0.71 -> -1.19 bang fix_bottom.py (cong QC R_DAY)",co
-2,L4,s03f05,26561,Truck,Trinh,Trinh,2,E2,chinh,co,T,"Day hop cao hon mat duong 0.36 m (21 m); ha z -0.82 -> -1.18 bang fix_bottom.py (cong QC R_DAY)",co
