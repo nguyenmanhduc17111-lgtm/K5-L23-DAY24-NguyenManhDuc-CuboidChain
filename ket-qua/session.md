@@ -3,6 +3,7 @@
 - Mã nhóm: Day24
 - Lớp: K5-L23
 - Danh sách frame: `local/frames.txt` (24 frame, tự chia 6 frame/phần việc)
+- SEED: `20261210`. Cách chọn: liệt kê mọi mã `sSSfII` trong Data-VF (5 sequence × 60 frame = 300 frame) theo thứ tự sequence rồi chỉ số BIN, lấy `random.Random(20261210).sample(frames, 24)` (Python 3), giữ nguyên thứ tự bốc, mỗi phần việc 6 frame liên tiếp.
 - SHA256 danh sách frame: `a361ef83bc65eb9864cc71ec78f9a576b586fb6d542ed784d311bf463d48e296`
 
 ## Bảng phân phần việc
