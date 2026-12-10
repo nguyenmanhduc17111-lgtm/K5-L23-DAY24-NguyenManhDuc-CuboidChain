@@ -8,6 +8,7 @@
 
 ## Cách kiểm
 - 3 hộp xác minh từ bằng chứng có sẵn: 2 lỗi E2 đã ghi trong `audit_log_r1.csv` (lượt 2, kèm số đo mặt đường) mà hộp giữ nguyên trong v1, và hộp trùng `s02f06` box `2451` (BEV-IoU 0,907 với box `2440`).
+- Quét frame E5 bằng LiDAR: tìm cụm điểm cao hơn mặt đường 0,3–4 m, không nằm trong hộp nào của v1, rồi lọc cụm ≤ 30 m có kích thước giống xe hoặc người đi xe (≥ 60 điểm). Các cụm mỏng hoặc cao 3–4 m (cây, tường, hàng rào) bị loại.
 - 57 hộp còn lại kiểm bằng số đo trên point cloud, **chưa đối chiếu ảnh camera**:
   - đáy hộp so với mặt đường, đo theo 2 cách (nền vòng 4 m và nền vòng 1,5 m sát hộp); ghi lỗi E2 khi cả hai cùng lệch quá 0,3 m;
   - kích thước so với Bảng 4.3 nới ±15%; ghi lỗi E3 khi vượt dải này;
@@ -25,7 +26,9 @@
 | Lỗi nặng đã xác minh | 0 |
 | Lỗi chính đã xác minh | 8 |
 | Tỷ lệ lỗi chính | 8 / 45 = 17,8% (tối thiểu 8 / 60 = 13,3% nếu 15 hộp còn lại đều đúng) |
-| Frame đã quét / đã chốt | 0 / 4 |
+| Frame đã quét / đã chốt | 4 / 4 (quét LiDAR, chưa đối chiếu camera) |
+| Ứng viên E5 ≤ 30 m chờ xác minh | 12 (`qc5-frames.csv`, F01–F12) |
+| E5 đã xác minh | 0 |
 
 Tám lỗi chính:
 
@@ -43,17 +46,17 @@ Tám lỗi chính:
 ## Áp luật theo thứ tự (mục 8.5)
 1. Lỗi nặng trong mẫu hoặc E5 nặng đã xác minh: chưa có.
 2. Số liệu mâu thuẫn, dòng ngoài phạm vi, thiếu thông tin bắt buộc: không có mâu thuẫn trong các hộp đã kết luận.
-3. Hạn ngạch: còn 15 hộp chưa xác minh, chưa có 6 hộp frame khó và chưa quét frame. Theo thứ tự luật, bước này cho **Hold**.
+3. Hạn ngạch: còn 15 hộp chưa xác minh và chưa có 6 hộp frame khó. Theo thứ tự luật, bước này cho **Hold**.
 4. Lỗi chính > 5% số cuboid đã kiểm: 8/45 = 17,8%. Kể cả khi 15 hộp còn lại đều đúng, tỷ lệ vẫn là 8/60 = 13,3% > 5% (ngưỡng là 3/60).
 
 ## Quyết định: **Rework**
 
-Căn cứ: phần còn thiếu ở bước 3 (15 hộp chưa xác minh, hộp frame khó, quét frame) chỉ có thể thêm lỗi, không thể đưa tỷ lệ lỗi chính xuống ≤ 5%. Vì vậy nhóm không giữ Hold mà ghi Rework.
+Căn cứ: phần còn thiếu (15 hộp chưa xác minh, hộp frame khó, 12 ứng viên E5 chờ camera) chỉ có thể thêm lỗi, không thể đưa tỷ lệ lỗi chính xuống ≤ 5%. Nếu một ứng viên E5 ≤ 30 m được xác minh là vật thật bị sót thì đó là lỗi nặng, cũng dẫn tới Rework. Vì vậy nhóm không giữ Hold mà ghi Rework.
 
 Việc cần làm khi Rework:
 1. L3 (tác giả Gia): xóa hộp trùng `2451`, kiểm camera ở vị trí cũ (6,27; 13,07) xem có thiếu xe; hạ hoặc nâng đáy `2480`, `2483`, `2466`.
 2. L4 (tác giả Trinh): sửa đáy `26590`, kích thước `26604`, `26625`, kiểm lại lớp và kích thước `26601`.
-3. Rà các phần việc theo cờ `checks.py` (`R_DAY`, `R_SIZE`) còn lại trong bảng cổng QC, đối chiếu camera với 15 hộp chưa xác minh, quét 4 frame E5, rồi bốc mẫu lại.
+3. Rà các phần việc theo cờ `checks.py` (`R_DAY`, `R_SIZE`) còn lại trong bảng cổng QC, đối chiếu camera với 15 hộp chưa xác minh và 12 ứng viên E5, rồi bốc mẫu lại.
 
 ## Ký
 - Người lập: Nguyễn Mạnh Đức (`Duc`, điều phối) · 10/12/2026

@@ -1,5 +1,17 @@
 lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
-L1,s03f34,,chua_quet,,,,,,,,,chon truoc: 5 hop trong 50 m (frame thua nhat)
-L2,s03f25,,chua_quet,,,,,,,,,chon truoc: 4 hop trong 50 m (frame thua nhat)
-L3,s05f54,,chua_quet,,,,,,,,,chon truoc: 2 hop trong 50 m (frame thua nhat)
-L4,s01f32,,chua_quet,,,,,,,,,chon truoc: 4 hop trong 50 m (frame thua nhat)
+L1,s03f34,,da_quet,,,,,,Quet LiDAR: 28 cum diem ngoai moi hop v1 trong 50 m; 7 cum <= 30 m co kich thuoc giong xe/nguoi,Duc (script LiDAR),,"Chua doi chieu camera; cac cum con lai co dang cay, tuong, hang rao (mong hoac cao 3-4 m)"
+L1,s03f34,F01,cho_xac_minh,Car/Truck,22.5,E5,nang neu xac minh,R-DAY24-07,"Cum (6.46, 21.56) 2.82x2.04x2.36 m, 74 diem, ngoai moi hop v1",Duc (script LiDAR),,"Can camera: co the la vat that bi sot, xe dung khong nguoi, bui cay"
+L1,s03f34,F02,cho_xac_minh,Car/Truck,15.0,E5,nang neu xac minh,R-DAY24-07,"Cum (7.03, 13.28) 2.99x2.19x2.71 m, 122 diem, ngoai moi hop v1",Duc (script LiDAR),,"Can camera: co the la vat that bi sot, xe dung khong nguoi, bui cay"
+L1,s03f34,F03,cho_xac_minh,Cyclist (hoac xe may dung),27.8,E5,nang neu xac minh,R-DAY24-07,"Cum (-23.23, -15.26) 2.04x1.09x1.63 m, 105 diem, ngoai moi hop v1",Duc (script LiDAR),,"Can camera: co the la vat that bi sot, xe dung khong nguoi, bui cay"
+L1,s03f34,F04,cho_xac_minh,Cyclist (hoac xe may dung),23.6,E5,nang neu xac minh,R-DAY24-07,"Cum (-23.35, -3.44) 2.1x0.95x1.67 m, 127 diem, ngoai moi hop v1",Duc (script LiDAR),,"Can camera: co the la vat that bi sot, xe dung khong nguoi, bui cay"
+L1,s03f34,F05,cho_xac_minh,Cyclist (hoac xe may dung),24.6,E5,nang neu xac minh,R-DAY24-07,"Cum (-24.6, -0.86) 1.63x0.78x1.61 m, 110 diem, ngoai moi hop v1",Duc (script LiDAR),,"Can camera: co the la vat that bi sot, xe dung khong nguoi, bui cay"
+L1,s03f34,F06,cho_xac_minh,Car/Truck,10.1,E5,nang neu xac minh,R-DAY24-07,"Cum (-7.81, 6.37) 2.6x1.72x1.43 m, 122 diem, ngoai moi hop v1",Duc (script LiDAR),,"Can camera: co the la vat that bi sot, xe dung khong nguoi, bui cay"
+L1,s03f34,F07,cho_xac_minh,Car/Truck,28.9,E5,nang neu xac minh,R-DAY24-07,"Cum (-15.63, 24.35) 2.71x1.87x1.92 m, 147 diem, ngoai moi hop v1",Duc (script LiDAR),,"Can camera: co the la vat that bi sot, xe dung khong nguoi, bui cay"
+L2,s03f25,,da_quet,,,,,,Quet LiDAR: 17 cum diem ngoai moi hop v1 trong 50 m; 2 cum <= 30 m co kich thuoc giong xe/nguoi,Duc (script LiDAR),,"Chua doi chieu camera; cac cum con lai co dang cay, tuong, hang rao (mong hoac cao 3-4 m)"
+L2,s03f25,F08,cho_xac_minh,Car/Truck,18.3,E5,nang neu xac minh,R-DAY24-07,"Cum (-9.36, -15.68) 3.58x1.41x1.32 m, 79 diem, ngoai moi hop v1",Duc (script LiDAR),,"Can camera: co the la vat that bi sot, xe dung khong nguoi, bui cay"
+L2,s03f25,F09,cho_xac_minh,Car/Truck,23.8,E5,nang neu xac minh,R-DAY24-07,"Cum (-18.43, -15.11) 3.02x1.84x2.76 m, 199 diem, ngoai moi hop v1",Duc (script LiDAR),,"Can camera: co the la vat that bi sot, xe dung khong nguoi, bui cay"
+L3,s05f54,,da_quet,,,,,,Quet LiDAR: 11 cum diem ngoai moi hop v1 trong 50 m; 1 cum <= 30 m co kich thuoc giong xe/nguoi,Duc (script LiDAR),,"Chua doi chieu camera; cac cum con lai co dang cay, tuong, hang rao (mong hoac cao 3-4 m)"
+L3,s05f54,F10,cho_xac_minh,Car/Truck,28.3,E5,nang neu xac minh,R-DAY24-07,"Cum (2.92, 28.14) 3.59x1.59x2.02 m, 66 diem, ngoai moi hop v1",Duc (script LiDAR),,"Can camera: co the la vat that bi sot, xe dung khong nguoi, bui cay"
+L4,s01f32,,da_quet,,,,,,Quet LiDAR: 20 cum diem ngoai moi hop v1 trong 50 m; 2 cum <= 30 m co kich thuoc giong xe/nguoi,Duc (script LiDAR),,"Chua doi chieu camera; cac cum con lai co dang cay, tuong, hang rao (mong hoac cao 3-4 m)"
+L4,s01f32,F11,cho_xac_minh,Car/Truck,22.0,E5,nang neu xac minh,R-DAY24-07,"Cum (21.32, -5.47) 5.17x1.56x2.46 m, 78 diem, ngoai moi hop v1",Duc (script LiDAR),,"Can camera: co the la vat that bi sot, xe dung khong nguoi, bui cay"
+L4,s01f32,F12,cho_xac_minh,Cyclist (hoac xe may dung),20.4,E5,nang neu xac minh,R-DAY24-07,"Cum (8.91, -18.38) 1.88x1.05x1.54 m, 151 diem, ngoai moi hop v1",Duc (script LiDAR),,"Can camera: co the la vat that bi sot, xe dung khong nguoi, bui cay"
