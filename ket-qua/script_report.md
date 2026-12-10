@@ -57,9 +57,9 @@ Cổng QC Vòng 2 dùng cấu hình `don_a` (30 m, ±5%/±10%). Cột `vong1` gi
 | Phần việc | Snapshot | Cờ trước khi sửa `vong1` / `don_a` | Cờ sau khi sửa `vong1` / `don_a` | Ghi chú |
 | --- | --- | ---: | ---: | --- |
 | L4 (Trinh) | `r1_L4_K2.csv` → `r2_L4_T.csv` | 42 / 29 | 38 / 24 | Trong 30 m đã hết cờ `R_DAY`; còn 10 `R_SIZE`, 8 `R_LOP`, 4 `R_HUT`, 2 `R_HUONG` (vd `s03f05` box `26605` Car rộng 2,48 m, cao 2,33 m). Còn chờ ghi lý do giữ cờ. |
-| L1 (Duc) | `r1_L1_K2.csv` | 47 / 44 | — | Đang sửa trong CVAT. Với `don_a`, `R_SIZE` có 9 cờ (`vong1`: 6), gồm cả hộp lệch 5–15% so với dải Bảng 4.3. |
-| L2 (Bach) | `r1_L2_K2.csv` | 9 / 4 | — | |
-| L3 (Gia) | `r1_L3_K2.csv` | 24 / 19 | — | Có hộp trùng `s02f06` box `2451` và 3 lỗi E2 chưa sửa từ Vòng 1. |
+| L1 (Duc) | `r1_L1_K2.csv` → `r2_L1_T.csv` | 47 / 44 | 47 / 44 | Tác giả không sửa; chưa ghi lý do giữ cờ. Với `don_a`, `R_SIZE` có 9 cờ (`vong1`: 6), gồm cả hộp lệch 5–15% so với dải Bảng 4.3. |
+| L2 (Bach) | `r1_L2_K2.csv` → `r2_L2_T.csv` | 9 / 4 | 9 / 4 | Tác giả không sửa; chưa ghi lý do giữ cờ. |
+| L3 (Gia) | `r1_L3_K2.csv` → `r2_L3_T.csv` | 24 / 19 | 24 / 19 | Tác giả không sửa; vẫn còn hộp trùng `s02f06` box `2451` và 3 lỗi E2 đã xác nhận ở Vòng 1. |
 
 Số hộp được xét khi dùng `don_a` (≤ 30 m): L1 68/97, L2 33/57, L3 31/54, L4 55/87 so với `vong1` (≤ 50 m).
 
@@ -73,3 +73,10 @@ Phần này trước đây Trinh ghi trong `audit_log_r2.csv` với `nguoi_kiem 
 | `s03f05` | `26604` | Cyclist | `R_DAY` | 10 m | Đáy cao hơn mặt đường 0,51 m: hạ z −0,54 → −1,05 |
 | `s05f17` | `26533` | Car | `R_DAY` | 29 m | Đáy cao hơn mặt đường 0,48 m: hạ z −0,71 → −1,19 |
 | `s03f05` | `26561` | Truck | `R_DAY` | 21 m | Đáy cao hơn mặt đường 0,36 m: hạ z −0,82 → −1,18 |
+
+## 6. Kết quả đo Vòng 2 (`script_eval_r2.json`)
+- Lệnh: `scripts/script_eval.py ... --round 2 --schedule ket-qua/schedule_r2.csv --flags-out ket-qua/flags_eval_r2.csv --out ket-qua/script_eval_r2.json`, cấu hình `don_a` (30 m, ±5%/±10%).
+- Tổng số cờ: **178** trên 8 snapshot trước kiểm (`r2_L<n>_T`, `r2_L<n>_K1`): L1 44 + 44, L2 4 + 4, L3 19 + 19, L4 24 + 24. Theo luật: `R_SIZE` 46, `R_DAY` 42, `R_HUT` 42, `R_LOP` 28, `R_HUONG` 16, `R_NGUOCDAU` 4, `R_TRUNG` 2, `R_TREN` 2.
+- `audit_log_r2.csv` có 0 dòng (K1/K2 Vòng 2 báo không tìm thấy lỗi), nên `recall = null` (0/0: không có dòng audit để đối chiếu) và `precision_toi_thieu = 0.000` (0/178).
+- Các cờ vẫn đúng ở Vòng 2 dù không có dòng audit: `R_DAY` trên `s05f39` box `2480`, `2483` và `s05f54` box `2484`; `R_TRUNG` trên `s02f06` box `2451` (đều là lỗi đã xác nhận ở Vòng 1, hộp giữ nguyên trong v1).
+
