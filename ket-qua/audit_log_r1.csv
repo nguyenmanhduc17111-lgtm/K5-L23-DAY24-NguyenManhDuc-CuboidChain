@@ -4,3 +4,6 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L2,s04f05,3606,Car,Bach,Gia,2,E3,nhe,co,T,"K1 chinh kich thuoc va vi tri: y -0.716->-0.786, z -0.884->-0.815, l 4.890->4.751, h 1.652->1.791"
 1,L2,s04f33,3629,Cyclist,Bach,Gia,2,E7,nhe,co,T,"K1 chinh nhe tam, kich thuoc va yaw: x -5.985->-5.999, y -3.633->-3.619, yaw 271.1->269.4 deg"
 1,L2,s05f38,3639,Bus,Bach,Gia,2,E7,chinh,co,T,"K1 dich tam Bus ~0.25m va chinh yaw: x 3.554->3.319, y -41.846->-41.917, yaw 275.6->272.8 deg"
+1,L3,s05f39,2483,Car,Gia,Trinh,2,E2,chinh,khong,T,"Day hop cao hon mat duong ~1.7 m o view ben: day hop z=-0.03 m, nen quanh hop z=-1.72 m (35 m, 50 diem)"
+1,L3,s05f39,2480,Car,Gia,Trinh,2,E2,chinh,khong,T,"Day hop thap hon nen quanh ~1.0 m: day hop z=-2.03 m, nen quanh z=-1.02 m (42 m, 69 diem)"
+1,L3,s05f54,2484,Cyclist,Gia,Trinh,2,E2,chinh,khong,T,"Day hop cao hon nen quanh ~0.7 m: day hop z=-1.09 m, nen quanh z=-1.82 m (14 m, 262 diem)"
