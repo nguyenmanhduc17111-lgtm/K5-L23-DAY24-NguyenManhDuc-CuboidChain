@@ -1,61 +1,61 @@
 qc_id,lat,frame,box_id,class,dist_m,dung_sai,ma_loi,muc,rule_id,ambiguous_pending,ghi_chu
-Q001,L1,s02f15,24724,Car,17.9,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q002,L1,s02f15,24894,Cyclist,10.7,,,,,,nhom_mau=han_ngach_phan_viec
-Q003,L1,s03f07,24754,Car,29.5,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q004,L1,s03f07,24755,Car,20.7,,,,,,nhom_mau=han_ngach_phan_viec
-Q005,L1,s03f07,24897,Car,15.5,,,,,,nhom_mau=han_ngach_phan_viec
-Q006,L1,s03f34,24767,Car,4.8,,,,,,nhom_mau=han_ngach_phan_viec
-Q007,L1,s05f00,24908,Car,34.1,,,,,,nhom_mau=han_ngach_phan_viec
-Q008,L1,s05f07,24844,Car,17.3,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q009,L1,s05f07,24849,Car,26.6,,,,,,nhom_mau=han_ngach_phan_viec
-Q010,L1,s05f07,24850,Car,32.1,,,,,,nhom_mau=han_ngach_phan_viec
-Q011,L1,s05f07,24853,Car,36.3,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q012,L1,s05f07,24861,Truck,17.3,,,,,,nhom_mau=han_ngach_phan_viec
-Q013,L1,s05f43,24867,Car,15.3,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q014,L1,s05f43,24870,Car,38.7,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q015,L1,s05f43,24878,Cyclist,25.0,,,,,,nhom_mau=han_ngach_phan_viec
-Q016,L1,s05f43,24888,Car,44.0,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q017,L1,s05f43,24914,Car,43.5,,,,,,nhom_mau=dai_30_50m
-Q018,L2,s01f55,3588,Car,12.1,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q019,L2,s01f55,3593,Car,22.5,,,,,,nhom_mau=han_ngach_phan_viec
-Q020,L2,s01f55,3595,Car,22.6,,,,,,nhom_mau=han_ngach_phan_viec
-Q021,L2,s01f55,3650,Car,10.1,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q022,L2,s03f38,3601,Car,18.0,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q023,L2,s03f38,3652,Cyclist,21.5,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q024,L2,s04f05,3605,Car,21.4,,,,,,nhom_mau=han_ngach_phan_viec
-Q025,L2,s04f05,3607,Car,14.5,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q026,L2,s04f05,3616,Pedestrian,32.0,,,,,,nhom_mau=dai_30_50m
-Q027,L2,s04f05,3620,Car,39.6,,,,,,nhom_mau=han_ngach_phan_viec
-Q028,L2,s04f33,3625,Car,31.2,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q029,L2,s04f33,3628,Car,27.5,,,,,,nhom_mau=han_ngach_phan_viec
-Q030,L2,s04f33,3630,Car,10.7,,,,,,nhom_mau=han_ngach_phan_viec
-Q031,L2,s04f33,3633,Car,40.9,,,,,,nhom_mau=han_ngach_phan_viec
-Q032,L2,s05f38,3640,Car,30.2,,,,,,nhom_mau=han_ngach_phan_viec
-Q033,L2,s05f38,3643,Car,40.4,,,,,,nhom_mau=han_ngach_phan_viec
-Q034,L3,s01f29,2434,Car,16.7,,,,,,nhom_mau=han_ngach_phan_viec
-Q035,L3,s02f06,2441,Car,27.1,,,,,,nhom_mau=han_ngach_phan_viec
-Q036,L3,s02f06,2446,Car,21.4,,,,,,nhom_mau=bo_sung_ngau_nhien
+Q001,L1,s02f15,24724,Car,17.9,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
+Q002,L1,s02f15,24894,Cyclist,10.7,,,,,,CHUA XAC MINH: day +0.32/+0.30 m sat nguong 0.3 m; nhom_mau=nhom_mau=han_ngach_phan_viec
+Q003,L1,s03f07,24754,Car,29.5,,,,,,CHUA XAC MINH: khong du diem nen de do day (39 diem); nhom_mau=nhom_mau=bo_sung_ngau_nhien
+Q004,L1,s03f07,24755,Car,20.7,,,,,,CHUA XAC MINH: R_HUONG (37 diem) can camera xac dinh huong; nhom_mau=nhom_mau=han_ngach_phan_viec
+Q005,L1,s03f07,24897,Car,15.5,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q006,L1,s03f34,24767,Car,4.8,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q007,L1,s05f00,24908,Car,34.1,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q008,L1,s05f07,24844,Car,17.3,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
+Q009,L1,s05f07,24849,Car,26.6,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q010,L1,s05f07,24850,Car,32.1,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q011,L1,s05f07,24853,Car,36.3,,,,,,CHUA XAC MINH: day -1.04 m chi do duoc 1 cach (khong du diem nen gan); nhom_mau=nhom_mau=bo_sung_ngau_nhien
+Q012,L1,s05f07,24861,Truck,17.3,,,,,,CHUA XAC MINH: R_HUONG; Truck w 2.83 m tren dai 2.6 m (trong +-15%); nhom_mau=nhom_mau=han_ngach_phan_viec
+Q013,L1,s05f43,24867,Car,15.3,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
+Q014,L1,s05f43,24870,Car,38.7,,,,,,"CHUA XAC MINH: R_NGUOCDAU nghi nguoc dau, can camera; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
+Q015,L1,s05f43,24878,Cyclist,25.0,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q016,L1,s05f43,24888,Car,44.0,,,,,,"CHUA XAC MINH: chi 7 diem o 44 m, can camera xac nhan vat that; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
+Q017,L1,s05f43,24914,Car,43.5,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=dai_30_50m"
+Q018,L2,s01f55,3588,Car,12.1,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
+Q019,L2,s01f55,3593,Car,22.5,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q020,L2,s01f55,3595,Car,22.6,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q021,L2,s01f55,3650,Car,10.1,,,,,,"CHUA XAC MINH: R_NGUOCDAU nghi nguoc dau, can camera; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
+Q022,L2,s03f38,3601,Car,18.0,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
+Q023,L2,s03f38,3652,Cyclist,21.5,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
+Q024,L2,s04f05,3605,Car,21.4,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q025,L2,s04f05,3607,Car,14.5,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
+Q026,L2,s04f05,3616,Pedestrian,32.0,,,,,,CHUA XAC MINH: R_HUT nghi lech tam; nhom_mau=nhom_mau=dai_30_50m
+Q027,L2,s04f05,3620,Car,39.6,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q028,L2,s04f33,3625,Car,31.2,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
+Q029,L2,s04f33,3628,Car,27.5,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q030,L2,s04f33,3630,Car,10.7,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q031,L2,s04f33,3633,Car,40.9,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q032,L2,s05f38,3640,Car,30.2,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q033,L2,s05f38,3643,Car,40.4,,,,,,CHUA XAC MINH: khong du diem nen de do day (44 diem); nhom_mau=nhom_mau=han_ngach_phan_viec
+Q034,L3,s01f29,2434,Car,16.7,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q035,L3,s02f06,2441,Car,27.1,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q036,L3,s02f06,2446,Car,21.4,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
 Q037,L3,s02f06,2451,Car,17.3,sai,E6,chinh,R-DAY24-02,no,"Hop trung: BEV-IoU 0.907 voi box 2440 cung mot xe, yaw nguoc nhau; hop giu nguyen tu r1_L3_T; R_TRUNG co; nhom_mau=bo_sung_ngau_nhien"
-Q038,L3,s02f24,2459,Car,19.1,,,,,,nhom_mau=han_ngach_phan_viec
-Q039,L3,s02f24,2463,Car,28.5,,,,,,nhom_mau=han_ngach_phan_viec
-Q040,L3,s02f24,2465,Car,41.4,,,,,,nhom_mau=han_ngach_phan_viec
-Q041,L3,s02f24,2466,Car,34.8,,,,,,nhom_mau=han_ngach_phan_viec
-Q042,L3,s02f24,2467,Cyclist,20.9,,,,,,nhom_mau=han_ngach_phan_viec
-Q043,L3,s04f50,2472,Car,7.7,,,,,,nhom_mau=han_ngach_phan_viec
+Q038,L3,s02f24,2459,Car,19.1,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q039,L3,s02f24,2463,Car,28.5,,,,,,CHUA XAC MINH: day +0.32 (vong 4 m) / +0.14 m (vong 1.5 m) khong thong nhat; nhom_mau=nhom_mau=han_ngach_phan_viec
+Q040,L3,s02f24,2465,Car,41.4,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q041,L3,s02f24,2466,Car,34.8,sai,E2,chinh,R-DAY24-04,no,"Day cao hon mat duong +0.37 m (nen vong 4 m) va +0.32 m (nen vong 1.5 m), 35 m; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q042,L3,s02f24,2467,Cyclist,20.9,,,,,,CHUA XAC MINH: R_HUT nghi thieu kich thuoc; nhom_mau=nhom_mau=han_ngach_phan_viec
+Q043,L3,s04f50,2472,Car,7.7,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
 Q044,L3,s05f39,2480,Car,41.9,sai,E2,chinh,R-DAY24-04,no,"Day hop thap hon nen ~1.0 m (audit_log_r1 luot 2, Trinh); hop giu nguyen trong v1; R_DAY co; nhom_mau=han_ngach_phan_viec"
 Q045,L3,s05f39,2483,Car,34.7,sai,E2,chinh,R-DAY24-04,no,"Day hop cao hon mat duong ~1.7 m (audit_log_r1 luot 2, Trinh); hop giu nguyen trong v1; R_DAY co; nhom_mau=dai_30_50m"
-Q046,L4,s01f32,26551,Car,9.4,,,,,,nhom_mau=han_ngach_phan_viec
-Q047,L4,s01f54,26590,Cyclist,38.7,,,,,,nhom_mau=han_ngach_phan_viec
-Q048,L4,s01f54,26601,Car,34.1,,,,,,nhom_mau=dai_30_50m
-Q049,L4,s03f05,26566,Car,32.9,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q050,L4,s03f05,26603,Truck,22.9,,,,,,nhom_mau=han_ngach_phan_viec
-Q051,L4,s03f05,26604,Cyclist,10.0,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q052,L4,s04f59,26579,Cyclist,14.5,,,,,,nhom_mau=han_ngach_phan_viec
-Q053,L4,s04f59,26606,Cyclist,14.1,,,,,,nhom_mau=han_ngach_phan_viec
-Q054,L4,s05f17,26524,Car,12.9,,,,,,nhom_mau=han_ngach_phan_viec
-Q055,L4,s05f17,26613,Car,18.6,,,,,,nhom_mau=han_ngach_phan_viec
-Q056,L4,s05f17,26614,Truck,20.2,,,,,,nhom_mau=han_ngach_phan_viec
-Q057,L4,s05f44,26539,Car,28.2,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q058,L4,s05f44,26542,Car,26.6,,,,,,nhom_mau=bo_sung_ngau_nhien
-Q059,L4,s05f44,26545,Car,48.2,,,,,,nhom_mau=han_ngach_phan_viec
-Q060,L4,s05f44,26625,Cyclist,38.9,,,,,,nhom_mau=bo_sung_ngau_nhien
+Q046,L4,s01f32,26551,Car,9.4,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q047,L4,s01f54,26590,Cyclist,38.7,sai,E2,chinh,R-DAY24-04,no,"Day chim duoi mat duong -0.47 m (vong 4 m) va -0.66 m (vong 1.5 m), 39 m; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q048,L4,s01f54,26601,Car,34.1,sai,E3,chinh,R-DAY24-06,no,"Car h 2.55 w 2.11 m, h vuot dai Car +15% (2.42); nghi Truck/van (E4) can camera, 34 m; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=dai_30_50m"
+Q049,L4,s03f05,26566,Car,32.9,,,,,,"CHUA XAC MINH: day -0.33 m chi do duoc 1 cach, 41 diem; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
+Q050,L4,s03f05,26603,Truck,22.9,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q051,L4,s03f05,26604,Cyclist,10.0,sai,E3,chinh,R-DAY24-06,no,"Cyclist l 1.17 h 1.00 m, ngoai dai Bang 4.3 +-15% (l >= 1.36, h >= 1.19), 10 m, 214 diem; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
+Q052,L4,s04f59,26579,Cyclist,14.5,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q053,L4,s04f59,26606,Cyclist,14.1,,,,,,CHUA XAC MINH: Cyclist l 1.35 m sat nguong 1.36 m; nhom_mau=nhom_mau=han_ngach_phan_viec
+Q054,L4,s05f17,26524,Car,12.9,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q055,L4,s05f17,26613,Car,18.6,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q056,L4,s05f17,26614,Truck,20.2,,,,,,"CHUA XAC MINH: R_HUONG va R_HUT, can camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q057,L4,s05f44,26539,Car,28.2,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
+Q058,L4,s05f44,26542,Car,26.6,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
+Q059,L4,s05f44,26545,Car,48.2,dung,,,,no,"Day lech <= 0.3 m, kich thuoc trong dai Bang 4.3 +-15%, khong co co script; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=han_ngach_phan_viec"
+Q060,L4,s05f44,26625,Cyclist,38.9,sai,E3,chinh,R-DAY24-06,no,"Cyclist l 1.34 h 0.78 m ngoai dai Bang 4.3 +-15%; kem E2 day +0.65/+0.55 m, 39 m; kiem bang so do point cloud, chua doi chieu camera; nhom_mau=nhom_mau=bo_sung_ngau_nhien"
