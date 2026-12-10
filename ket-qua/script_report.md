@@ -3,24 +3,24 @@
 ## 1. Phạm vi và cấu hình đo
 - Script kiểm tra: `ket-qua/checks.py` (9 luật: 3 luật mẫu `R_DAY`, `R_SIZE`, `R_PTS` và 6 luật của nhóm `R_HUONG`, `R_NGUOCDAU`, `R_TRUNG`, `R_TREN`, `R_LOP`, `R_HUT`). Tham số ghi ở khối THAM SỐ đầu tệp.
 - Lệnh đo: `scripts/script_eval.py ... --round 1 --schedule ket-qua/schedule.csv --flags-out ket-qua/flags_eval_r1.csv --out ket-qua/script_eval_r1.json`.
-- Nguồn đối chiếu: `ket-qua/audit_log_r1.csv` (14 dòng) trên đủ 8 snapshot trước kiểm của Vòng 1: `r1_L<n>_T.csv` (nối với lượt 2) và `r1_L<n>_K1.csv` (nối với lượt 3), n = 1–4. Script chỉ xét hộp trong 50 m.
-- Lưu ý dữ liệu: `audit_log_r1.csv` **chưa có dòng của L1** (lượt 2 Bach, lượt 3 Gia). Số đo dưới đây sẽ chạy lại khi đủ dòng; tử số và mẫu số ghi kèm để đối chiếu. Lượt 1 kiểm L4 (Duc, Bach) không thấy lỗi nên không có dòng.
+- Nguồn đối chiếu: `ket-qua/audit_log_r1.csv` (33 dòng) trên đủ 8 snapshot trước kiểm của Vòng 1: `r1_L<n>_T.csv` (nối với lượt 2) và `r1_L<n>_K1.csv` (nối với lượt 3), n = 1–4. Script chỉ xét hộp trong 50 m.
+- Lưu ý dữ liệu: 19 dòng của L1 (lượt 2 Bach, lượt 3 Gia) được lập từ chênh lệch snapshot `r1_L1_T` → `K1` → `K2` và nhóm xác nhận. Hai lượt kiểm L4 (Duc, Bach) không thấy lỗi nên không có dòng.
 
 ## 2. Kết quả tổng hợp (`script_eval_r1.json`)
 - Tổng số cờ: **252** trên 8 snapshot.
-- Dòng audit đối chiếu được: **11 / 14**. 3 dòng ngoài mẫu: 2 dòng `E5` (hộp thiếu, không có trong snapshot trước kiểm) và 1 dòng `E7` (`s05f38` box `3645`, cách 53 m, ngoài phạm vi 50 m của script).
-- Khớp: **3** → `recall = 0.273` (3/11), `precision_toi_thieu = 0.012` (3/252).
+- Dòng audit đối chiếu được: **22 / 33**. 11 dòng ngoài mẫu: 10 dòng `E5` (hộp thiếu do người kiểm vẽ thêm, không có trong snapshot trước kiểm) và 1 dòng `E7` (`s05f38` box `3645`, cách 53 m, ngoài phạm vi 50 m của script).
+- Khớp: **4** → `recall = 0.182` (4/22), `precision_toi_thieu = 0.016` (4/252).
 - "Precision tối thiểu" coi mọi cờ không có dòng audit là cờ nhầm. Đây là cận dưới: mục 3 cho thấy có cờ đúng mà người kiểm chưa ghi.
 
 ### Theo mã lỗi
 | Mã lỗi | Dòng audit đối chiếu được | Số cờ | Khớp | Recall | Precision tối thiểu |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `E1` | 0 | 36 | 0 | `null` (0/0, không có dòng audit E1) | 0.000 (0/36) |
+| `E1` | 2 | 36 | 1 | 0.500 (1/2) | 0.028 (1/36) |
 | `E2` | 3 | 92 | 3 | 1.000 (3/3) | 0.033 (3/92) |
 | `E3` | 6 | 46 | 0 | 0.000 (0/6) | 0.000 (0/46) |
-| `E4` | 0 | 21 | 0 | `null` (0/0) | 0.000 (0/21) |
-| `E5` | 0 (2 ngoài mẫu) | 0 | 0 | `null` (0/0) | `null` (0/0, không có luật E5) |
-| `E6` | 0 | 6 | 0 | `null` (0/0) | 0.000 (0/6) |
+| `E4` | 3 | 21 | 0 | 0.000 (0/3) | 0.000 (0/21) |
+| `E5` | 0 (10 ngoài mẫu) | 0 | 0 | `null` (0/0) | `null` (0/0, không có luật E5) |
+| `E6` | 6 | 6 | 0 | 0.000 (0/6) | 0.000 (0/6) |
 | `E7` | 2 (1 ngoài mẫu) | 51 | 0 | 0.000 (0/2) | 0.000 (0/51) |
 | `E8` | 0 | 0 | 0 | `null` (0/0) | `null` (0/0, không có luật E8: cần ảnh camera) |
 
@@ -30,12 +30,12 @@
 | `R_DAY` | `E2` | 92 | 3 | 0.033 (3/92) | Luật mẫu. Bắt đủ 3 lỗi E2 của L3. 72/92 cờ có đáy cao hơn nền, một phần do nền ước lượng ở vòng 4 m lấy cả rãnh, dốc (xem mục 4). |
 | `R_HUT` | `E7`/`E3` | 56 | 0 | 0.000 (0/56) | Điểm của vật tràn ra lớp vỏ 0,5 m. 2 ca E7 trong audit chỉ dịch 0,01–0,25 m, dưới ngưỡng luật. |
 | `R_SIZE` | `E3` | 41 | 0 | 0.000 (0/41) | Luật mẫu, dải Bảng 4.3 ±15%. Cả 6 dòng E3 trong audit đều có kích thước trước khi sửa còn nằm trong dải (4 dòng L3 chỉnh 5–13%), nên luật không bắt được. Bắt các Cyclist cao 1,0–1,3 m ở L1 và 11 hộp sai kích thước ở L4. |
-| `R_HUONG` | `E1` | 30 | 0 | 0.000 (0/30) | Trục chính cụm điểm lệch trục hộp > 30°. Nhạy với xe thưa điểm hoặc bị che một phía. |
-| `R_LOP` | `E4` | 21 | 0 | 0.000 (0/21) | Ngoài dải lớp đang gán nhưng vừa dải lớp khác. Bắt `Car`/`Truck` nhầm theo kích thước. |
+| `R_HUONG` | `E1` | 30 | 1 | 0.033 (1/30) | Trục chính cụm điểm lệch trục hộp > 30°. Khớp `s05f43` box `24875` (K2 xoay 173°): cùng mã E1 nhưng luật đo trục, không phân biệt đầu/đuôi. Nhạy với xe thưa điểm hoặc bị che một phía. |
+| `R_LOP` | `E4` | 21 | 0 | 0.000 (0/21) | Ngoài dải lớp đang gán nhưng vừa dải lớp khác. Bỏ lọt 3 dòng E4 của L1 vì hộp pre-label có kích thước đúng với lớp sai (Car cỡ xe con phủ lên người đi xe hoặc xe tải). |
 | `R_NGUOCDAU` | `E1` | 6 | 0 | 0.000 (0/6) | ≥ 2 xe cùng làn chạy ngược chiều và không xe nào cùng chiều. Cần ảnh camera để kết luận. |
 | `R_TRUNG` | `E6` | 4 | 0 | 0.000 (0/4) | BEV-IoU > 0,3 với hộp khác. Bắt được 1 hộp trùng thật ở L3 (mục 3). |
 | `R_TREN` | `E6` | 2 | 0 | 0.000 (0/2) | Nhiều điểm phía trên nóc hơn bên trong (tán cây, mái). |
-| `R_PTS` | `E6` | 0 | 0 | `null` (0/0) | Luật mẫu: < 5 điểm trong hộp. Không có hộp nào trong 50 m dưới 5 điểm. |
+| `R_PTS` | `E6` | 0 | 0 | `null` (0/0) | Luật mẫu: < 5 điểm trong hộp. Không có hộp nào trong 50 m dưới 5 điểm. 6 hộp E6 bị xóa ở L1 có 8–236 điểm nên không luật E6 nào bắt được. |
 
 ## 3. Ví dụ minh họa từ dữ liệu
 **Cờ đúng (đã đối chiếu số đo):**

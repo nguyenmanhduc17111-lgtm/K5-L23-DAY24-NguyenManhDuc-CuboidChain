@@ -9,22 +9,22 @@
     "r1_L4_K1.csv",
     "r1_L4_T.csv"
   ],
-  "audit_so_duoc": 11,
+  "audit_so_duoc": 22,
   "audit_ngoai_mau": {
-    "E5": 2,
+    "E5": 10,
     "E7": 1
   },
   "co": 252,
-  "khop": 3,
-  "recall": 0.273,
-  "precision_toi_thieu": 0.012,
+  "khop": 4,
+  "recall": 0.182,
+  "precision_toi_thieu": 0.016,
   "theo_ma_loi": {
     "E1": {
-      "audit": 0,
+      "audit": 2,
       "co": 36,
-      "khop": 0,
-      "recall": null,
-      "precision_toi_thieu": 0.0
+      "khop": 1,
+      "recall": 0.5,
+      "precision_toi_thieu": 0.028
     },
     "E2": {
       "audit": 3,
@@ -41,17 +41,17 @@
       "precision_toi_thieu": 0.0
     },
     "E4": {
-      "audit": 0,
+      "audit": 3,
       "co": 21,
       "khop": 0,
-      "recall": null,
+      "recall": 0.0,
       "precision_toi_thieu": 0.0
     },
     "E6": {
-      "audit": 0,
+      "audit": 6,
       "co": 6,
       "khop": 0,
-      "recall": null,
+      "recall": 0.0,
       "precision_toi_thieu": 0.0
     },
     "E7": {
@@ -70,8 +70,8 @@
     },
     "R_HUONG": {
       "co": 30,
-      "khop": 0,
-      "precision_toi_thieu": 0.0
+      "khop": 1,
+      "precision_toi_thieu": 0.033
     },
     "R_HUT": {
       "co": 56,
