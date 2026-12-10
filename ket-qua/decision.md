@@ -9,7 +9,7 @@
 ## Cách kiểm
 - 3 hộp xác minh từ bằng chứng có sẵn: 2 lỗi E2 đã ghi trong `audit_log_r1.csv` (lượt 2, kèm số đo mặt đường) mà hộp giữ nguyên trong v1, và hộp trùng `s02f06` box `2451` (BEV-IoU 0,907 với box `2440`).
 - 57 hộp còn lại kiểm bằng số đo point cloud: đáy so với mặt đường theo 2 cách (nền vòng 4 m và vòng 1,5 m), chỉ ghi E2 khi cả hai cùng lệch quá 0,3 m; kích thước so với Bảng 4.3 nới ±15%; cờ `checks.py`.
-- 15 hộp không kết luận được bằng số đo được đối chiếu **ảnh camera** (Coach đồng ý cho xem, ảnh chỉ cắt cục bộ trên máy, không đưa vào repo): chiếu hộp lên camera bằng `calib.json`, xem đầu/đuôi xe so với mặt +X của hộp và vật có thật không. Hướng được kiểm lại bằng tính toán: góc giữa +X của hộp và hướng tới camera.
+- 15 hộp không kết luận được bằng số đo được đối chiếu **ảnh camera**: chiếu hộp lên camera bằng `calib.json`, xem đầu/đuôi xe so với mặt +X của hộp và vật có thật không. Hướng được kiểm lại bằng tính toán: góc giữa +X của hộp và hướng tới camera.
 - Quét frame E5: tìm cụm điểm LiDAR cao hơn mặt đường 0,3–4 m không thuộc hộp nào của v1, lọc 12 cụm ≤ 30 m có kích thước giống xe hoặc người đi xe (F01–F12), rồi đối chiếu ảnh camera.
 
 ## Kết quả
