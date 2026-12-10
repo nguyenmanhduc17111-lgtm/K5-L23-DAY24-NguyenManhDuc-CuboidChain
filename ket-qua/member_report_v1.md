@@ -26,7 +26,7 @@ Nguồn: `audit_log_r1.csv` (33 dòng) và `audit_log_r2.csv` (<tổng r2> dòng
 
 | Thành viên | Chỉ số & đơn vị (giữ nguyên giữa 2 vòng) | Số vòng 1 | Mục tiêu vòng 2 | Số vòng 2 | Tỷ lệ đạt [0–1] | Kết quả vòng 2 & hành động đã áp dụng |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| `Duc` | Số cờ `checks.py` (commit `ecf1e69`) trên bản tác giả L1, hộp trong 50 m | 55 | ≤ 27 | | | |
+| `Duc` | Số cờ `checks.py` (commit `ecf1e69`, tương đương `--profile vong1`) trên bản tác giả L1, hộp trong 50 m | 55 | ≤ 27 | | | |
 | `Bach` | Lỗi tác giả (`nguon_loi = T`) / 10 hộp ở L2 | 0.91 | ≤ 0.30 | | | |
 | `Gia` | Số lỗi `E2` tác giả ở L3 | 3 | 0 | | | |
 | `Trinh` | Tỷ lệ lỗi Trinh ghi ở vai K1 được sửa ngay (`da_sua = co`) | 0% (0/3) | 100% | | | |

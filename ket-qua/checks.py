@@ -9,12 +9,20 @@ Nhóm DAY24 · bản nháp từ checks_starter.py. 3 luật mẫu (R_DAY, R_SIZE
   R_HUT      E7/E3  nhiều điểm vật thể tràn ra ngoài hộp: lệch một phía → E7, tràn hai phía → E3
 Mọi cờ chỉ là gợi ý để người kiểm mở lại; đối chiếu camera và view Side trước khi ghi lỗi.
 Các ngưỡng nằm ở khối THAM SỐ để chỉnh sau khi đo recall/precision bằng scripts/script_eval.py.
+
+Cấu hình (PROFILE):
+  don_a  (mặc định, Vòng 2, ĐX-04 / Đơn A): chỉ xét hộp trong 30 m; R_SIZE và R_LOP dùng dải
+         Bảng 4.3 nới ±5% cho Car, Truck, Bus và ±10% cho Pedestrian, Cyclist.
+  vong1  (Vòng 1, commit ecf1e69): hộp trong 50 m, dải Bảng 4.3 nới ±15% cho mọi lớp.
+Chọn bằng --profile hoặc biến môi trường CHECKS_PROFILE (script_eval.py nạp module nên dùng biến
+môi trường), ví dụ PowerShell: $env:CHECKS_PROFILE = "vong1".
 """
 
 import argparse
 import csv
 import json
 import math
+import os
 from pathlib import Path
 import re
 import sys
@@ -49,6 +57,25 @@ HUT_MARGIN = 0.5           # R_HUT: bề dày lớp vỏ quanh hộp để tìm 
 HUT_MIN_POINTS = 15        # R_HUT: số điểm tràn tối thiểu
 HUT_RATIO = 0.25           # R_HUT: điểm tràn ≥ tỷ lệ này × điểm vật trong hộp
 HUT_TWO_SIDED = 0.3        # R_HUT: mỗi phía có ≥ tỷ lệ này số điểm tràn thì coi là tràn hai phía (E3)
+
+# Cấu hình theo vòng: phạm vi xét (m) và dung sai nới dải kích thước Bảng 4.3 theo lớp.
+PROFILES = {
+    "don_a": {"max_dist": 30.0,
+              "size_tol": {"Car": 0.05, "Truck": 0.05, "Bus": 0.05, "Pedestrian": 0.10, "Cyclist": 0.10}},
+    "vong1": {"max_dist": 50.0,
+              "size_tol": {cls: 0.15 for cls in ("Car", "Truck", "Bus", "Pedestrian", "Cyclist")}},
+}
+PROFILE = MAX_DIST = SIZE_TOL = None
+
+
+def apply_profile(name):
+    global PROFILE, MAX_DIST, SIZE_TOL
+    if name not in PROFILES:
+        raise ValueError(f"PROFILE không hợp lệ: {name} (chọn {', '.join(PROFILES)})")
+    PROFILE, MAX_DIST, SIZE_TOL = name, PROFILES[name]["max_dist"], PROFILES[name]["size_tol"]
+
+
+apply_profile(os.environ.get("CHECKS_PROFILE", "don_a"))
 # -----------------------------------------------------------------------------------------------
 
 
@@ -106,7 +133,8 @@ class Context:
         return base + GROUND_CLEARANCE
 
     def size_range(self, cls):
-        return tuple((low * 0.85, high * 1.15) for low, high in SIZES[cls])
+        tol = SIZE_TOL[cls]
+        return tuple((low * (1 - tol), high * (1 + tol)) for low, high in SIZES[cls])
 
     def neighbors(self, box, radius):
         return [other for other in self.boxes if other["id"] != box["id"]
@@ -315,7 +343,7 @@ def load_snapshot(path):
                     or row["occluded"] not in {"0", "1"}):
                 raise ValueError(f"{path}:{reader.line_num}: hộp không hợp lệ hoặc trùng ID")
             seen.add(key)
-            if math.hypot(box["x"], box["y"]) <= 50:
+            if math.hypot(box["x"], box["y"]) <= MAX_DIST:
                 boxes.setdefault(f, []).append(dict(box, frame=f, id=ident, cls=row["class"],
                                                     occluded=row["occluded"] == "1"))
     return boxes
@@ -366,7 +394,10 @@ def main():
                         help="Chỉ để thử nhanh trên MỘT snapshot chưa sửa. Recall/precision cho báo cáo: "
                              "dùng scripts/script_eval.py (chạy trên snapshot T và K1, không phải K2)")
     parser.add_argument("--out", type=Path, help="Ghi cờ CSV UTF-8 trực tiếp vào tệp")
+    parser.add_argument("--profile", choices=sorted(PROFILES), default=PROFILE,
+                        help="don_a cho Vòng 2 (30 m, ±5%%/±10%%), vong1 để chạy lại cấu hình Vòng 1")
     args = parser.parse_args()
+    apply_profile(args.profile)
     rules = [(f"R_{name[5:].upper()}", rule) for name, rule in globals().items()
              if name.startswith("rule_") and callable(rule)]
     try:
@@ -377,7 +408,7 @@ def main():
             for box in rows:
                 for label, rule in rules:
                     flags.extend((frame, box["id"], code, label) for code in rule(box, ctx))
-        summary = {"cuboid": sum(map(len, boxes.values())), "co": len(flags)}
+        summary = {"profile": PROFILE, "cuboid": sum(map(len, boxes.values())), "co": len(flags)}
         if args.audit:
             summary.update(compare_flags(flags, boxes, args.audit))
     except (OSError, ValueError) as exc:

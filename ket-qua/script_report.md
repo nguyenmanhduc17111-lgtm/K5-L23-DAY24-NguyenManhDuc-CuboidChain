@@ -1,8 +1,8 @@
 # Báo cáo Sprint Script · Day 24 (Nhóm Day24)
 
 ## 1. Phạm vi và cấu hình đo
-- Script kiểm tra: `ket-qua/checks.py` (9 luật: 3 luật mẫu `R_DAY`, `R_SIZE`, `R_PTS` và 6 luật của nhóm `R_HUONG`, `R_NGUOCDAU`, `R_TRUNG`, `R_TREN`, `R_LOP`, `R_HUT`). Tham số ghi ở khối THAM SỐ đầu tệp.
-- Lệnh đo: `scripts/script_eval.py ... --round 1 --schedule ket-qua/schedule.csv --flags-out ket-qua/flags_eval_r1.csv --out ket-qua/script_eval_r1.json`.
+- Script kiểm tra: `ket-qua/checks.py` (9 luật: 3 luật mẫu `R_DAY`, `R_SIZE`, `R_PTS` và 6 luật của nhóm `R_HUONG`, `R_NGUOCDAU`, `R_TRUNG`, `R_TREN`, `R_LOP`, `R_HUT`). Tham số ghi ở khối THAM SỐ đầu tệp. Có 2 cấu hình: `vong1` (50 m, dải Bảng 4.3 ±15%) dùng cho mọi số đo Vòng 1 trong báo cáo này, và `don_a` (mặc định từ Vòng 2) theo `ĐX-04`/Đơn A: chỉ xét hộp trong 30 m, dải kích thước ±5% cho Car/Truck/Bus và ±10% cho Pedestrian/Cyclist (áp cho `R_SIZE` và `R_LOP`).
+- Lệnh đo (PowerShell đặt trước `$env:CHECKS_PROFILE = "vong1"`; kết quả trùng khớp bản `ecf1e69`): `scripts/script_eval.py ... --round 1 --schedule ket-qua/schedule.csv --flags-out ket-qua/flags_eval_r1.csv --out ket-qua/script_eval_r1.json`.
 - Nguồn đối chiếu: `ket-qua/audit_log_r1.csv` (33 dòng) trên đủ 8 snapshot trước kiểm của Vòng 1: `r1_L<n>_T.csv` (nối với lượt 2) và `r1_L<n>_K1.csv` (nối với lượt 3), n = 1–4. Script chỉ xét hộp trong 50 m.
 - Lưu ý dữ liệu: 19 dòng của L1 (lượt 2 Bach, lượt 3 Gia) được lập từ chênh lệch snapshot `r1_L1_T` → `K1` → `K2` và nhóm xác nhận. Hai lượt kiểm L4 (Duc, Bach) không thấy lỗi nên không có dòng.
 
@@ -52,14 +52,16 @@
 - `R_HUT`: 56 cờ, 0 khớp. Cần xem BEV để quyết định tăng `HUT_RATIO` hay giữ.
 
 ## 5. Cổng QC vòng 2
-| Phần việc | Snapshot đầu vào | Cờ trước khi sửa | Cờ sau khi sửa | Ghi chú |
-| --- | --- | ---: | ---: | --- |
-| L4 (Trinh) | `r1_L4_K2.csv` → `r2_L4_T.csv` | 42 | 38 | Hết 11 cờ `R_DAY`, phát sinh 7 cờ mới (vd `s03f05` box `26605` Car rộng 2,48 m, cao 2,33 m). Còn chờ ghi lý do giữ cờ. |
-| L1 (Duc) | `r1_L1_K2.csv` | 47 (35 hộp) | — | Đang sửa trong CVAT. |
-| L2 (Bach) | `r1_L2_K2.csv` | — | — | |
-| L3 (Gia) | `r1_L3_K2.csv` | — | — | Có hộp trùng `s02f06` box `2451` và 3 lỗi E2 chưa sửa từ Vòng 1. |
+Cổng QC Vòng 2 dùng cấu hình `don_a` (30 m, ±5%/±10%). Cột `vong1` giữ để so với Vòng 1.
 
-Cờ đếm bằng cùng `checks.py` (commit `ecf1e69`), chỉ xét hộp trong 50 m.
+| Phần việc | Snapshot | Cờ trước khi sửa `vong1` / `don_a` | Cờ sau khi sửa `vong1` / `don_a` | Ghi chú |
+| --- | --- | ---: | ---: | --- |
+| L4 (Trinh) | `r1_L4_K2.csv` → `r2_L4_T.csv` | 42 / 29 | 38 / 24 | Trong 30 m đã hết cờ `R_DAY`; còn 10 `R_SIZE`, 8 `R_LOP`, 4 `R_HUT`, 2 `R_HUONG` (vd `s03f05` box `26605` Car rộng 2,48 m, cao 2,33 m). Còn chờ ghi lý do giữ cờ. |
+| L1 (Duc) | `r1_L1_K2.csv` | 47 / 44 | — | Đang sửa trong CVAT. Với `don_a`, `R_SIZE` có 9 cờ (`vong1`: 6), gồm cả hộp lệch 5–15% so với dải Bảng 4.3. |
+| L2 (Bach) | `r1_L2_K2.csv` | 9 / 4 | — | |
+| L3 (Gia) | `r1_L3_K2.csv` | 24 / 19 | — | Có hộp trùng `s02f06` box `2451` và 3 lỗi E2 chưa sửa từ Vòng 1. |
+
+Số hộp được xét khi dùng `don_a` (≤ 30 m): L1 68/97, L2 33/57, L3 31/54, L4 55/87 so với `vong1` (≤ 50 m).
 
 ### Nhật ký cổng QC · L4 (tác giả Trinh tự sửa trước khi chuyền)
 Phần này trước đây Trinh ghi trong `audit_log_r2.csv` với `nguoi_kiem = Trinh`, `luot = 2`. Đây là việc tác giả tự sửa ở cổng QC chứ không phải lượt kiểm, nên được chuyển sang đây. `audit_log_r2.csv` chỉ dành cho lỗi do K1/K2 vòng 2 tìm được.
