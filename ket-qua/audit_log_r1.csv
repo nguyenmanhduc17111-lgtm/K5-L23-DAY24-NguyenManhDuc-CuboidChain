@@ -1,1 +1,6 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L2,s01f55,3651,Car,Bach,Gia,2,E5,chinh,co,T,"Thieu vat Car tai (2.97, -35.38) khoang cach ~35.5m; K1 da ve bo sung"
+1,L2,s03f38,3652,Cyclist,Bach,Gia,2,E5,nang,co,T,"Thieu vat Cyclist tai (-7.09, 20.26) khoang cach ~21.5m <= 30m; K1 da ve bo sung"
+1,L2,s04f05,3606,Car,Bach,Gia,2,E3,nhe,co,T,"K1 chinh kich thuoc va vi tri: y -0.716->-0.786, z -0.884->-0.815, l 4.890->4.751, h 1.652->1.791"
+1,L2,s04f33,3629,Cyclist,Bach,Gia,2,E7,nhe,co,T,"K1 chinh nhe tam, kich thuoc va yaw: x -5.985->-5.999, y -3.633->-3.619, yaw 271.1->269.4 deg"
+1,L2,s05f38,3639,Bus,Bach,Gia,2,E7,chinh,co,T,"K1 dich tam Bus ~0.25m va chinh yaw: x 3.554->3.319, y -41.846->-41.917, yaw 275.6->272.8 deg"
