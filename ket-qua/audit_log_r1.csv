@@ -9,3 +9,7 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L3,s05f54,2484,Cyclist,Gia,Trinh,2,E2,chinh,khong,T,"Day hop cao hon nen quanh ~0.7 m: day hop z=-1.09 m, nen quanh z=-1.82 m (14 m, 262 diem)"
 1,L2,s05f38,3639,Bus,Bach,Trinh,3,E3,chinh,co,K1,"K2 sua Bus sau K1: w 2.823->3.679 (+30.3%), x 3.319->3.747 (+0.43m), z -0.059->-0.182, h 2.904->2.659"
 1,L2,s05f38,3645,Car,Bach,Trinh,3,E7,nhe,co,T,"K2 dich nhe tam Car theo truc y: 53.380->53.261 (-0.12m)"
+1,L3,s01f29,2436,Car,Gia,Duc,3,E3,nhe,co,T,"K2 chinh kich thuoc: w 1.895->2.006 (+5.8%), h 1.516->1.609 (+6.1%), day z -0.888->-0.935 (41 m)"
+1,L3,s02f06,2443,Car,Gia,Duc,3,E3,nhe,co,PL,"K2 chinh chieu cao: h 1.568->1.672 (+6.6%), day z -0.687->-0.739 (32 m); hop giu nguyen tu pre-label"
+1,L3,s02f06,2446,Car,Gia,Duc,3,E3,nhe,co,T,"K2 thu hep: w 2.217->2.099 (-5.3%), tam x 0.412->0.353 (21 m)"
+1,L3,s02f24,2457,Car,Gia,Duc,3,E3,nhe,co,PL,"K2 mo rong: w 1.733->1.953 (+12.7%), h 1.425->1.538 (+7.9%), day z -1.220->-1.276 (13.5 m); hop giu nguyen tu pre-label"

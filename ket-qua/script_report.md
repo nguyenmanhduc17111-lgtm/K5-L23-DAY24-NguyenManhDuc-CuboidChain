@@ -1,42 +1,60 @@
 # Báo cáo Sprint Script · Day 24 (Nhóm Day24)
 
 ## 1. Phạm vi và cấu hình đo
-- Script kiểm tra: `ket-qua/checks.py` (9 luật: 3 luật mẫu `R_DAY`, `R_SIZE`, `R_PTS` và 6 luật mở rộng `R_HUONG`, `R_NGUOCDAU`, `R_TRUNG`, `R_TREN`, `R_LOP`, `R_HUT`).
-- Nguồn đánh giá: `scripts/script_eval.py` đối chiếu với `ket-qua/audit_log_r1.csv` trên 6 snapshot đã có đủ cặp trước kiểm của Vòng 1 (`r1_L1_T.csv`, `r1_L1_K1.csv`, `r1_L2_T.csv`, `r1_L2_K1.csv`, `r1_L4_T.csv`, `r1_L4_K1.csv`).
-- Lưu ý: Phần việc **L3** hiện chưa có snapshot `r1_L3_K1.csv` và `r1_L3_K2.csv`, nên 3 dòng `E2` của L3 trong `audit_log_r1.csv` chưa nằm trong lượt chạy `script_eval.py` này (sẽ chạy lại đủ 4 phần việc ngay khi L3 đẩy snapshot).
+- Script kiểm tra: `ket-qua/checks.py` (9 luật: 3 luật mẫu `R_DAY`, `R_SIZE`, `R_PTS` và 6 luật của nhóm `R_HUONG`, `R_NGUOCDAU`, `R_TRUNG`, `R_TREN`, `R_LOP`, `R_HUT`). Tham số ghi ở khối THAM SỐ đầu tệp.
+- Lệnh đo: `scripts/script_eval.py ... --round 1 --schedule ket-qua/schedule.csv --flags-out ket-qua/flags_eval_r1.csv --out ket-qua/script_eval_r1.json`.
+- Nguồn đối chiếu: `ket-qua/audit_log_r1.csv` (14 dòng) trên đủ 8 snapshot trước kiểm của Vòng 1: `r1_L<n>_T.csv` (nối với lượt 2) và `r1_L<n>_K1.csv` (nối với lượt 3), n = 1–4. Script chỉ xét hộp trong 50 m.
+- Lưu ý dữ liệu: `audit_log_r1.csv` **chưa có dòng của L1** (lượt 2 Bach, lượt 3 Gia). Số đo dưới đây sẽ chạy lại khi đủ dòng; tử số và mẫu số ghi kèm để đối chiếu. Lượt 1 kiểm L4 (Duc, Bach) không thấy lỗi nên không có dòng.
 
 ## 2. Kết quả tổng hợp (`script_eval_r1.json`)
-- Tổng số cờ phát ra: **204**
-- Số dòng audit đối chiếu được trong mẫu: **4** (`audit_ngoai_mau`: `E5: 2`, `E7: 1` do hộp thiếu không có trong snapshot `_T` hoặc ngoài phạm vi).
-- Số cờ khớp audit: **0 / 4** → `recall = 0.0` (0/4), `precision_toi_thieu = 0.0` (0/204).
+- Tổng số cờ: **252** trên 8 snapshot.
+- Dòng audit đối chiếu được: **11 / 14**. 3 dòng ngoài mẫu: 2 dòng `E5` (hộp thiếu, không có trong snapshot trước kiểm) và 1 dòng `E7` (`s05f38` box `3645`, cách 53 m, ngoài phạm vi 50 m của script).
+- Khớp: **3** → `recall = 0.273` (3/11), `precision_toi_thieu = 0.012` (3/252).
+- "Precision tối thiểu" coi mọi cờ không có dòng audit là cờ nhầm. Đây là cận dưới: mục 3 cho thấy có cờ đúng mà người kiểm chưa ghi.
 
 ### Theo mã lỗi
-| Mã lỗi | Số dòng audit | Số cờ script | Khớp | Recall | Precision tối thiểu |
+| Mã lỗi | Dòng audit đối chiếu được | Số cờ | Khớp | Recall | Precision tối thiểu |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `E1` | 0 | 32 | 0 | `null` | 0.00 (0/32) |
-| `E2` | 0 | 74 | 0 | `null` | 0.00 (0/74) |
-| `E3` | 2 | 38 | 0 | 0.00 (0/2) | 0.00 (0/38) |
-| `E4` | 0 | 17 | 0 | `null` | 0.00 (0/17) |
-| `E5` | 0 (2 ngoài mẫu) | 0 | 0 | `null` | `null` (0/0) |
-| `E6` | 0 | 2 | 0 | `null` | 0.00 (0/2) |
-| `E7` | 2 (1 ngoài mẫu) | 41 | 0 | 0.00 (0/2) | 0.00 (0/41) |
+| `E1` | 0 | 36 | 0 | `null` (0/0, không có dòng audit E1) | 0.000 (0/36) |
+| `E2` | 3 | 92 | 3 | 1.000 (3/3) | 0.033 (3/92) |
+| `E3` | 6 | 46 | 0 | 0.000 (0/6) | 0.000 (0/46) |
+| `E4` | 0 | 21 | 0 | `null` (0/0) | 0.000 (0/21) |
+| `E5` | 0 (2 ngoài mẫu) | 0 | 0 | `null` (0/0) | `null` (0/0, không có luật E5) |
+| `E6` | 0 | 6 | 0 | `null` (0/0) | 0.000 (0/6) |
+| `E7` | 2 (1 ngoài mẫu) | 51 | 0 | 0.000 (0/2) | 0.000 (0/51) |
+| `E8` | 0 | 0 | 0 | `null` (0/0) | `null` (0/0, không có luật E8: cần ảnh camera) |
 
 ### Theo luật
-| Luật | Mã lỗi | Số cờ | Khớp | Precision tối thiểu | Nhận xét |
+| Luật | Mã lỗi | Số cờ | Khớp | Precision tối thiểu | Căn cứ chọn luật · nhận xét |
 | --- | --- | ---: | ---: | ---: | --- |
-| `R_DAY` | `E2` | 74 | 0 | 0.00 (0/74) | Cờ nhiều nhất; ở L3 có 3 lỗi `E2` thật chưa đo được do thiếu `r1_L3_K1.csv`. |
-| `R_HUT` | `E7` | 42 | 0 | 0.00 (0/42) | Bắt lệch tâm so với cụm điểm; 2 ca `E7` trong audit là chỉnh nhẹ (< ngưỡng `R_HUT`). |
-| `R_SIZE` | `E3` | 37 | 0 | 0.00 (0/37) | Bắt kích thước ngoài khoảng Bảng 4.3 ± dung sai (nhạy với xe van/bán tải, Bus). |
-| `R_HUONG` | `E1` | 26 | 0 | 0.00 (0/26) | Kiểm lệch trục điểm; dễ cờ nhầm với vật thưa điểm. |
-| `R_LOP` | `E4` | 17 | 0 | 0.00 (0/17) | Bắt nhầm lớp `Car`/`Truck` theo kích thước (vd: `s01f55` box `3651`, `s05f38` box `3638`). |
-| `R_NGUOCDAU` | `E1` | 6 | 0 | 0.00 (0/6) | Phát hiện tốt xe quay ngược 180° (vd: `s01f55` box `3650` trên `r1_L2_K2.csv`). |
-| `R_TRUNG` | `E6` | 2 | 0 | 0.00 (0/2) | Bắt hộp trùng IoU > 0.3 (vd: `s04f59` box `26611` trong `r1_L4_K1.csv`). |
+| `R_DAY` | `E2` | 92 | 3 | 0.033 (3/92) | Luật mẫu. Bắt đủ 3 lỗi E2 của L3. 72/92 cờ có đáy cao hơn nền, một phần do nền ước lượng ở vòng 4 m lấy cả rãnh, dốc (xem mục 4). |
+| `R_HUT` | `E7`/`E3` | 56 | 0 | 0.000 (0/56) | Điểm của vật tràn ra lớp vỏ 0,5 m. 2 ca E7 trong audit chỉ dịch 0,01–0,25 m, dưới ngưỡng luật. |
+| `R_SIZE` | `E3` | 41 | 0 | 0.000 (0/41) | Luật mẫu, dải Bảng 4.3 ±15%. Cả 6 dòng E3 trong audit đều có kích thước trước khi sửa còn nằm trong dải (4 dòng L3 chỉnh 5–13%), nên luật không bắt được. Bắt các Cyclist cao 1,0–1,3 m ở L1 và 11 hộp sai kích thước ở L4. |
+| `R_HUONG` | `E1` | 30 | 0 | 0.000 (0/30) | Trục chính cụm điểm lệch trục hộp > 30°. Nhạy với xe thưa điểm hoặc bị che một phía. |
+| `R_LOP` | `E4` | 21 | 0 | 0.000 (0/21) | Ngoài dải lớp đang gán nhưng vừa dải lớp khác. Bắt `Car`/`Truck` nhầm theo kích thước. |
+| `R_NGUOCDAU` | `E1` | 6 | 0 | 0.000 (0/6) | ≥ 2 xe cùng làn chạy ngược chiều và không xe nào cùng chiều. Cần ảnh camera để kết luận. |
+| `R_TRUNG` | `E6` | 4 | 0 | 0.000 (0/4) | BEV-IoU > 0,3 với hộp khác. Bắt được 1 hộp trùng thật ở L3 (mục 3). |
+| `R_TREN` | `E6` | 2 | 0 | 0.000 (0/2) | Nhiều điểm phía trên nóc hơn bên trong (tán cây, mái). |
+| `R_PTS` | `E6` | 0 | 0 | `null` (0/0) | Luật mẫu: < 5 điểm trong hộp. Không có hộp nào trong 50 m dưới 5 điểm. |
 
-## 3. Ví dụ minh họa từ dữ liệu thực tế
-- **Cờ hữu ích (bắt lỗi thật chưa được ghi ở vòng 1):**
-  1. `s01f55`, box `3650` (`Car`, `r1_L2_K2.csv`): `R_NGUOCDAU` (`E1`) — `yaw = 1.62 rad` (~93°) ngược chiều các xe cùng làn (`4.72 rad`).
-  2. `s01f55`, box `3651` (`Car`, `r1_L2_K2.csv`): `R_SIZE` (`E3`) & `R_LOP` (`E4`) — kích thước `6.54 × 2.73 × 2.47 m` lớn hơn Car, thuộc dải Truck.
-  3. `s04f59`, box `26611` (`r1_L4_K1.csv`): `R_TRUNG` (`E6`) — phát hiện hai hộp chồng lấn > 0.3 IoU.
-- **Ví dụ cờ nhạy / cần kiểm tra kỹ:**
-  1. `s02f15`, box `24719` (`r1_L1_K1.csv`): `R_DAY` (`E2`) — độ dốc mặt đường làm ngưỡng đáy cố định dễ báo nhầm.
-  2. `s05f38`, box `3639` (`Bus`, `r1_L2_K2.csv`): `R_SIZE` (`E3`) — Bus VF thực tế có chiều rộng lớn hơn dải tham chiếu chuẩn nên cần đối chiếu view trước khi sửa.
+## 3. Ví dụ minh họa từ dữ liệu
+**Cờ đúng (đã đối chiếu số đo):**
+1. `s05f39` box `2480` (`Car`, `r1_L3_T.csv`), `R_DAY` (`E2`): đáy hộp z = −2,03 m, nền quanh hộp z = −1,02 m. Khớp dòng audit lượt 2 của Trinh (cùng `2483`, `s05f54` box `2484`).
+2. `s02f06` box `2451` (`Car`, `r1_L3_T.csv` và `r1_L3_K1.csv`), `R_TRUNG` (`E6`): BEV-IoU 0,907 với box `2440`, cùng một xe, yaw ngược nhau (1,51 và 4,65 rad). Ở `r0_L3` box `2451` nằm ở (6,27; 13,07) với 309 điểm trên nền; tác giả đã kéo nó chồng lên `2440`. K1 và K2 đều bỏ lọt, nên chưa có dòng audit (`khop_audit = 0`). Chuyển cho tác giả L3 sửa ở Vòng 2 và kiểm ảnh camera tại vị trí cũ (có thể thiếu vật E5).
+3. `s05f44` box `26619` (`r1_L4_T.csv`), `R_SIZE` + `R_LOP` (`E3`/`E4`): gán `Car` nhưng kích thước 6,04 × 3,05 × 3,40 m. Ở `r2_L4_T.csv` tác giả đã đổi thành `Truck`, xác nhận cờ đúng. Vòng 1 không người kiểm nào ghi.
+
+**Ứng viên cờ nhầm (chờ xác nhận bằng `bev_viz.py`):**
+1. `s02f15` box `24719` (`Car`, 6,3 m, 2 332 điểm, `r1_L1_K1.csv`), `R_DAY`: đáy cao hơn nền vòng 4 m 0,44 m, nhưng chỉ 0,27 m so với nền vòng 1,5 m sát hộp. Nghi do nền dốc, ngưỡng nền xa kéo thấp.
+2. `s02f24` box `2468` (`Cyclist`, 23,6 m, 85 điểm trong hộp, `r1_L3_T.csv`), `R_TREN`: 99 điểm cao 0,6–2,7 m phía trên nóc. Nghi tán cây hoặc mái che phía trên một người đi xe có thật.
+
+## 4. Hướng chỉnh tham số (chưa áp dụng)
+- `R_DAY`: thử đo nền ở vòng 1,5 m sát hộp (trung vị dải điểm thấp nhất, bỏ điểm của hộp khác). Chạy thử trên 92 cờ vòng 1: còn 51 cờ, 14 cờ không đủ điểm nền gần, giữ đủ 3/3 cờ khớp audit. Chỉ áp dụng sau khi nhóm xem ảnh BEV.
+- `R_HUT`: 56 cờ, 0 khớp. Cần xem BEV để quyết định tăng `HUT_RATIO` hay giữ.
+
+## 5. Cổng QC vòng 2
+| Phần việc | Snapshot đầu vào | Cờ trước khi sửa | Cờ sau khi sửa | Ghi chú |
+| --- | --- | ---: | ---: | --- |
+| L4 (Trinh) | `r1_L4_K2.csv` → `r2_L4_T.csv` | 42 | 38 | Hết 11 cờ `R_DAY`, phát sinh 7 cờ mới (vd `s03f05` box `26605` Car rộng 2,48 m, cao 2,33 m). Còn chờ ghi lý do giữ cờ. |
+| L1 (Duc) | `r1_L1_K2.csv` | 47 (35 hộp) | — | Đang sửa trong CVAT. |
+| L2 (Bach) | `r1_L2_K2.csv` | — | — | |
+| L3 (Gia) | `r1_L3_K2.csv` | — | — | Có hộp trùng `s02f06` box `2451` và 3 lỗi E2 chưa sửa từ Vòng 1. |
