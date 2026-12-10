@@ -7,3 +7,5 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L3,s05f39,2483,Car,Gia,Trinh,2,E2,chinh,khong,T,"Day hop cao hon mat duong ~1.7 m o view ben: day hop z=-0.03 m, nen quanh hop z=-1.72 m (35 m, 50 diem)"
 1,L3,s05f39,2480,Car,Gia,Trinh,2,E2,chinh,khong,T,"Day hop thap hon nen quanh ~1.0 m: day hop z=-2.03 m, nen quanh z=-1.02 m (42 m, 69 diem)"
 1,L3,s05f54,2484,Cyclist,Gia,Trinh,2,E2,chinh,khong,T,"Day hop cao hon nen quanh ~0.7 m: day hop z=-1.09 m, nen quanh z=-1.82 m (14 m, 262 diem)"
+1,L2,s05f38,3639,Bus,Bach,Trinh,3,E3,chinh,co,K1,"K2 sua Bus sau K1: w 2.823->3.679 (+30.3%), x 3.319->3.747 (+0.43m), z -0.059->-0.182, h 2.904->2.659"
+1,L2,s05f38,3645,Car,Bach,Trinh,3,E7,nhe,co,T,"K2 dich nhe tam Car theo truc y: 53.380->53.261 (-0.12m)"
